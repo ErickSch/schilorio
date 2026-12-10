@@ -30,9 +30,12 @@ main,.wrap{position:relative;z-index:1}
 #reveal{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;padding:clamp(28px,6vh,56px) 16px 26px;gap:6px}
 #reveal h1{font-size:clamp(44px,11vw,64px);color:var(--amber);text-shadow:0 2px 14px rgba(0,0,0,.7)}
 #reveal .sub{font-size:17px;max-width:34ch;margin:2px 0 0;font-weight:600;text-shadow:0 1px 8px rgba(0,0,0,.9)}
-.stage{position:relative;width:min(46vw,230px,calc((100svh - 300px) * .5));min-width:min(140px,46vw);aspect-ratio:450/670;margin:auto 0 4px;cursor:pointer;border:0;background:none;padding:0;color:inherit;-webkit-tap-highlight-color:transparent}
+.stage{position:relative;width:min(50vw,230px,calc((100svh - 300px) * .5));min-width:min(150px,50vw);aspect-ratio:555/1000;margin:auto 0 8px;cursor:pointer;border:0;background:none;padding:0;color:inherit;-webkit-tap-highlight-color:transparent}
 .stage:focus-visible{outline:3px solid var(--amber);outline-offset:8px;border-radius:8px}
-.pile{position:absolute;inset:0;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 18px 30px rgba(0,0,0,.55))}
+.print{position:absolute;inset:0;background:#efe6d2;border-radius:3px;box-shadow:0 22px 50px rgba(0,0,0,.6),0 0 60px rgba(244,184,96,.2);transform:rotate(-2deg)}
+.ph{position:absolute;inset:4%;overflow:visible}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:2px}
+.pile{position:absolute;inset:0;width:100%;height:100%;overflow:visible;filter:sepia(.45) saturate(.85)}
 .s{transform-box:fill-box;transform-origin:center}
 .stage.idle .pop{animation:pop 2.8s ease-in-out infinite;animation-delay:var(--d)}
 .stage.dip .f{animation:fly 1.1s cubic-bezier(.2,.7,.4,1) forwards;animation-delay:calc(var(--d) * .15)}
@@ -44,9 +47,9 @@ main,.wrap{position:relative;z-index:1}
 @keyframes fly{to{transform:translate(calc(var(--x) * 3),-900px) rotate(calc(var(--r) * 3));opacity:0}}
 @keyframes jiggle{0%,100%{transform:translateX(0)}30%{transform:translateX(-8px)}70%{transform:translateX(8px)}}
 /* papelito */
-.slip{position:absolute;left:50%;top:16%;width:min(82vw,300px);transform:translate(-50%,-50%) scale(.1) rotate(-14deg);opacity:0;pointer-events:none;
+.slip{position:absolute;left:50%;top:38%;width:min(82vw,300px);transform:translate(-50%,-50%) scale(.1) rotate(-14deg);opacity:0;pointer-events:none;
 transition:transform .9s cubic-bezier(.2,.9,.25,1.1),top .9s cubic-bezier(.2,.9,.25,1.1),opacity .25s;z-index:3}
-.stage.out .slip{opacity:1;transform:translate(-50%,-62%) scale(1) rotate(-2deg);top:14%}
+.stage.out .slip{opacity:1;transform:translate(-50%,-82%) scale(1) rotate(-2deg);top:8%}
 .slip .sheet{background:var(--paper);color:var(--paperInk);border-radius:4px;padding:16px 18px 14px;box-shadow:0 22px 50px rgba(0,0,0,.55),0 0 60px rgba(244,184,96,.25);
 background-image:linear-gradient(transparent 49%,rgba(58,42,28,.12) 50%,transparent 51%),repeating-linear-gradient(transparent 0 27px,rgba(80,120,170,.13) 27px 28px);
 transform:scaleY(.12);transition:transform .7s cubic-bezier(.3,1.3,.5,1) .85s}
@@ -104,6 +107,12 @@ ul.links .sent{color:#7fd6a3;font-size:14px;font-weight:800}
       <path d="M496 744 L362 770 L368 800 L504 772Z" fill="#f7f5f0"/>
       <path d="M498 772 L368 800 L372 812 L502 786Z" fill="#7488a0"/>
     </g>
+    <g id="brazosFoto">
+      <path d="M236 742 L168 975 L340 975 L366 770Z" fill="#2e2522"/>
+      <path d="M232 744 L366 770 L360 800 L224 772Z" fill="#3a302c"/>
+      <path d="M492 742 L560 975 L388 975 L362 770Z" fill="#3b3330"/>
+      <path d="M496 744 L362 770 L368 800 L504 772Z" fill="#f2ece2"/>
+    </g>
     <g id="palmas">
       <path d="M176 556 C166 680 246 776 364 780 L364 604 C298 616 230 604 176 556Z" fill="url(#piel)"/>
       <path d="M552 556 C562 680 482 776 364 780 L364 604 C430 616 498 604 552 556Z" fill="url(#piel)"/>
@@ -133,15 +142,20 @@ ul.links .sent{color:#7fd6a3;font-size:14px;font-weight:800}
   <h1 class="hand" id="hello">¡Hola!</h1>
   <p class="sub" id="sub">El Tito y la Tita ya tienen tu papelito. Tócalos para que te lo den.</p>
   <button class="stage idle" id="stage" aria-label="Pedirle al Tito y a la Tita tu papelito">
-    <svg class="pile" viewBox="140 300 450 670" aria-hidden="true">
+    <div class="print"><div class="ph">
+      <img src="img/tito-tita-joven.jpg" alt="El Tito y la Tita de jóvenes">
+      <svg class="pile" viewBox="0 0 555 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <g transform="translate(280 316) scale(.64) translate(-364 -384)">
           <g class="olla">
-            <use href="#brazos"/>
+            <use href="#brazosFoto"/>
             <use href="#monton"/>
             <g id="slips"></g>
             <rect class="chosen" x="326" y="410" width="76" height="44" rx="3" fill="#fbf3df" stroke="#c9b48a" stroke-width="3"/>
             <use href="#palmas"/>
           </g>
-    </svg>
+        </g>
+      </svg>
+    </div></div>
     <div class="slip" id="slip"><div class="sheet">
       <small>Te tocó regalarle a</small>
       <img id="pic" alt="" class="hidden">

@@ -15,4 +15,5 @@ El sorteo no se guarda en ningún servidor.
 
 - `amigo-secreto/index.html`: toda la página (sorteo, animación y pantalla del organizador).
 - `amigo-secreto/img/fondo1.jpg`: foto de fondo.
+- `amigo-secreto/img/tito-tita-joven.jpg`: foto antigua del Tito y la Tita, con las manos de papelitos encima.
 - Opcional: `amigo-secreto/fotos/<nombre>.jpg` (por ejemplo `fotos/tio-beto.jpg`) para mostrar la foto de cada persona en su papelito.
