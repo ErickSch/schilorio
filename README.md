@@ -1,6 +1,6 @@
 # schilorio
 
-Amigo secreto familiar: el Tito y la Tita sacan tu papelito de la olla, frente a la entrada de la casa.
+Amigo secreto familiar: el Tito y la Tita te dan tu papelito, frente a la entrada de la casa.
 
 ## Cómo se usa
 

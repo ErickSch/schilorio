@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Amigo secreto</title>
-<meta name="claude:search" content="Sorteo de amigo secreto familiar con una foto de una navidad pasada de fondo. El organizador escribe los nombres y obtiene un link personal para cada persona. Al abrirlo, una pareja de abuelos en caricatura saca de una olla de barro un papelito doblado con el nombre de a quién te toca regalar, entre chispas de luces de bengala. Parecido a un intercambio de regalos o secret santa.">
+<meta name="claude:search" content="Sorteo de amigo secreto familiar sobre una foto de la entrada de la casa en navidad. El organizador escribe los nombres y obtiene un link personal para cada persona. Al abrirlo, unas manos llenas de papelitos doblados sueltan uno con el nombre de a quién te toca regalar, entre chispas de luces de bengala. Parecido a un intercambio de regalos o secret santa.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 /*
 VOICE: cálida y de casa, como Tito y Tita recibiendo a todos la noche del 24.
-IDEA: el sorteo de toda la vida: papelitos doblados en la olla de Tita y Tito sacando uno.
+IDEA: el sorteo de toda la vida: las manos del Tito y la Tita llenas de papelitos doblados.
 PICTURE: caricaturas de Tito y Tita frente a la entrada de la casa con su Santa iluminado; chispas de bengala al abrir el papelito.
 COLOUR and TYPE: noche azul casi negra, luz ámbar de porche, chispa dorada, papel crema; Caveat a mano, Nunito para leer.
 LAYOUT: una columna centrada; los abuelos llenan la pantalla del invitado; el organizador ve un formulario sobre la misma noche.
@@ -44,7 +44,7 @@ main,.wrap{position:relative;z-index:1}
 @keyframes fly{to{transform:translate(calc(var(--x) * 3),-900px) rotate(calc(var(--r) * 3));opacity:0}}
 @keyframes jiggle{0%,100%{transform:translateX(0)}30%{transform:translateX(-8px)}70%{transform:translateX(8px)}}
 /* papelito */
-.slip{position:absolute;left:50%;top:14%;width:min(82vw,300px);transform:translate(-50%,-50%) scale(.1) rotate(-14deg);opacity:0;pointer-events:none;
+.slip{position:absolute;left:50%;top:16%;width:min(82vw,300px);transform:translate(-50%,-50%) scale(.1) rotate(-14deg);opacity:0;pointer-events:none;
 transition:transform .9s cubic-bezier(.2,.9,.25,1.1),top .9s cubic-bezier(.2,.9,.25,1.1),opacity .25s;z-index:3}
 .stage.out .slip{opacity:1;transform:translate(-50%,-62%) scale(1) rotate(-2deg);top:14%}
 .slip .sheet{background:var(--paper);color:var(--paperInk);border-radius:4px;padding:16px 18px 14px;box-shadow:0 22px 50px rgba(0,0,0,.55),0 0 60px rgba(244,184,96,.25);
@@ -95,7 +95,37 @@ ul.links .sent{color:#7fd6a3;font-size:14px;font-weight:800}
 <canvas id="sparks" aria-hidden="true"></canvas>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs><linearGradient id="barro" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#b8703f"/><stop offset="1" stop-color="#7a3f1f"/></linearGradient></defs>
+  <defs>
+    <linearGradient id="piel" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#e8b48c"/><stop offset="1" stop-color="#c98a62"/></linearGradient>
+    <g id="brazos">
+      <path d="M236 742 L168 975 L340 975 L366 770Z" fill="#a23a46"/>
+      <path d="M232 744 L366 770 L360 800 L224 772Z" fill="#f6efe4"/>
+      <path d="M492 742 L560 975 L388 975 L362 770Z" fill="#8a9db2"/>
+      <path d="M496 744 L362 770 L368 800 L504 772Z" fill="#f7f5f0"/>
+      <path d="M498 772 L368 800 L372 812 L502 786Z" fill="#7488a0"/>
+    </g>
+    <g id="palmas">
+      <path d="M176 556 C166 680 246 776 364 780 L364 604 C298 616 230 604 176 556Z" fill="url(#piel)"/>
+      <path d="M552 556 C562 680 482 776 364 780 L364 604 C430 616 498 604 552 556Z" fill="url(#piel)"/>
+      <path d="M364 610 L364 778" stroke="#b07650" stroke-width="5" stroke-linecap="round"/>
+      <g fill="#dda07a" stroke="#b07650" stroke-width="4">
+        <rect x="150" y="540" width="46" height="34" rx="17" transform="rotate(-62 173 557)"/>
+        <rect x="152" y="584" width="46" height="34" rx="17" transform="rotate(-72 175 601)"/>
+        <rect x="160" y="630" width="46" height="34" rx="17" transform="rotate(-80 183 647)"/>
+        <rect x="176" y="674" width="44" height="32" rx="16" transform="rotate(-88 198 690)"/>
+        <rect x="532" y="540" width="46" height="34" rx="17" transform="rotate(62 555 557)"/>
+        <rect x="530" y="584" width="46" height="34" rx="17" transform="rotate(72 553 601)"/>
+        <rect x="522" y="630" width="46" height="34" rx="17" transform="rotate(80 545 647)"/>
+        <rect x="508" y="674" width="44" height="32" rx="16" transform="rotate(88 530 690)"/>
+      </g>
+      <g fill="#e2a87f" stroke="#b07650" stroke-width="4">
+        <path d="M232 640 C262 610 310 600 340 612 C352 618 348 636 334 638 C302 640 270 652 246 668 C232 676 220 652 232 640Z"/>
+        <path d="M496 640 C466 610 418 600 388 612 C376 618 380 636 394 638 C426 640 458 652 482 668 C496 676 508 652 496 640Z"/>
+      </g>
+      <path d="M220 720 Q290 760 350 752M508 720 Q438 760 378 752" stroke="#b9764f" stroke-width="3" fill="none" opacity=".6"/>
+    </g>
+    <path id="monton" d="M180 600 C168 480 240 402 300 404 C330 384 400 384 430 402 C490 400 562 480 548 600 C480 630 250 630 180 600Z" fill="#dccaa4"/>
+  </defs>
 </svg>
 
 <!-- ===== Vista del invitado ===== -->
@@ -105,14 +135,11 @@ ul.links .sent{color:#7fd6a3;font-size:14px;font-weight:800}
   <button class="stage idle" id="stage" aria-label="Pedirle al Tito y a la Tita tu papelito">
     <svg class="pile" viewBox="140 300 450 670" aria-hidden="true">
           <g class="olla">
-            <ellipse cx="364" cy="562" rx="200" ry="40" fill="#2b170c"/>
-            <path d="M172 566 C168 470 240 402 300 404 C330 384 400 384 430 402 C490 400 560 470 556 566Z" fill="#dccaa4"/>
+            <use href="#brazos"/>
+            <use href="#monton"/>
             <g id="slips"></g>
             <rect class="chosen" x="326" y="410" width="76" height="44" rx="3" fill="#fbf3df" stroke="#c9b48a" stroke-width="3"/>
-            <path d="M164 560 L178 760 C186 955 542 955 550 760 L564 560 C564 604 164 604 164 560Z" fill="url(#barro)"/>
-            <ellipse cx="364" cy="562" rx="200" ry="40" fill="none" stroke="#cf8a55" stroke-width="16"/>
-            <path d="M190 680 Q364 732 538 680" stroke="#f1d6a8" stroke-width="7" fill="none" stroke-dasharray="4 22" stroke-linecap="round"/>
-            <path d="M200 760 Q364 806 528 760" stroke="#f1d6a8" stroke-width="4" fill="none" opacity=".6"/>
+            <use href="#palmas"/>
           </g>
     </svg>
     <div class="slip" id="slip"><div class="sheet">
@@ -130,11 +157,11 @@ ul.links .sent{color:#7fd6a3;font-size:14px;font-weight:800}
 <!-- ===== Vista del organizador ===== -->
 <div id="admin" class="wrap hidden">
   <header class="head">
-    <svg class="thumb" viewBox="150 370 430 600" aria-hidden="true"><path d="M172 566 C168 470 240 402 300 404 C330 384 400 384 430 402 C490 400 560 470 556 566Z" fill="#dccaa4"/><g fill="#fbf3df" stroke="#c9b48a" stroke-width="5"><rect x="230" y="470" width="90" height="50" rx="4" transform="rotate(-20 275 495)"/><rect x="330" y="420" width="90" height="50" rx="4" transform="rotate(12 375 445)"/><rect x="410" y="480" width="90" height="50" rx="4" transform="rotate(-8 455 505)"/><rect x="300" y="510" width="90" height="50" rx="4" transform="rotate(25 345 535)"/></g><path d="M164 560 L178 760 C186 955 542 955 550 760 L564 560 C564 604 164 604 164 560Z" fill="url(#barro)"/><ellipse cx="364" cy="562" rx="200" ry="40" fill="none" stroke="#cf8a55" stroke-width="16"/><path d="M190 680 Q364 732 538 680" stroke="#f1d6a8" stroke-width="9" fill="none" stroke-dasharray="4 24" stroke-linecap="round"/></svg>
+    <svg class="thumb" viewBox="140 370 450 600" aria-hidden="true"><use href="#brazos"/><use href="#monton"/><g fill="#fbf3df" stroke="#c9b48a" stroke-width="5"><rect x="230" y="470" width="90" height="50" rx="4" transform="rotate(-20 275 495)"/><rect x="330" y="420" width="90" height="50" rx="4" transform="rotate(12 375 445)"/><rect x="410" y="480" width="90" height="50" rx="4" transform="rotate(-8 455 505)"/><rect x="300" y="520" width="90" height="50" rx="4" transform="rotate(25 345 545)"/></g><use href="#palmas"/></svg>
     <div><h1 class="hand">Amigo secreto</h1><p>Escribe los nombres, el Tito y la Tita revuelven los papelitos y tú mandas a cada quien su link. Nadie, ni tú, ve el resultado completo.</p></div>
   </header>
   <form class="panel" id="form">
-    <h2 class="hand">¿Quiénes entran a la olla?</h2>
+    <h2 class="hand">¿Quiénes entran al sorteo?</h2>
     <label for="names">Nombres, uno por línea</label>
     <textarea id="names" placeholder="Mamá&#10;Papá&#10;Ana&#10;Luis&#10;Sofía&#10;Tío Beto"></textarea>
     <label for="excl">Parejas que no se pueden tocar entre sí <span class="opt">(opcional)</span></label>
@@ -223,7 +250,7 @@ function tick(){
   if (parts.length) requestAnimationFrame(tick); else { running = false; ctx.clearRect(0,0,innerWidth,innerHeight); }
 }
 
-/* ---- papelitos en la olla ---- */
+/* ---- papelitos en las manos ---- */
 {
   const P = [[215,540],[260,505],[300,470],[345,445],[390,440],[435,462],[480,495],[520,530],[240,560],[290,540],[340,520],[385,505],[430,525],[475,550],[525,565],[200,575],[310,575],[360,560],[410,570],[460,580],[265,450],[320,415],[400,405],[455,430],[230,480],[500,470],[370,475],[285,500],[445,500],[350,590]];
   $("slips").innerHTML = P.map(([x,y],i) => {
