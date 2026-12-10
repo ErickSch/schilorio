@@ -13,4 +13,5 @@ El sorteo no se guarda en ningún servidor.
 
 ## Archivos
 
-- `amigo-secreto/index.html`: toda la página (sorteo, animación y pantalla del organizador). No usa imágenes.
+- `amigo-secreto/index.html`: toda la página (sorteo, animación y pantalla del organizador).
+- `amigo-secreto/img/fondo1.jpg`: foto de fondo.
