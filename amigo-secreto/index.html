@@ -269,9 +269,12 @@ function showAdmin(){
   $("form").addEventListener("submit", e => {
     e.preventDefault();
     const err = $("err"); err.classList.add("hidden");
-    const names = [...new Set($("names").value.split("\n").map(s => s.trim()).filter(Boolean))];
+    const names = $("names").value.split("\n").map(s => s.trim()).filter(Boolean);
     const base = $("base").value.trim().split(/[?#]/)[0];
-    const fail = m => { err.textContent = m; err.classList.remove("hidden"); };
+    const fail = m => { err.textContent = m; err.classList.remove("hidden"); err.scrollIntoView({ behavior:"smooth", block:"center" }); };
+    const seen = new Map(), dups = [];
+    for (const n of names){ const k = slug(n) || n.toLowerCase(); if (seen.has(k)) { if (!dups.includes(seen.get(k))) dups.push(seen.get(k)); } else seen.set(k, n); }
+    if (dups.length) return fail("Hay nombres repetidos: " + dups.map(d => '"' + d + '"').join(", ") + ". Ponles algo que los distinga, por ejemplo \"" + dups[0] + " (prima)\" y \"" + dups[0] + " (tío)\", para que cada quien tenga su propio link.");
     if (names.length < 3) return fail("Necesitas al menos 3 personas.");
     if (!/^https?:\/\//.test(base)) return fail("Falta el link de esta página.");
     const banned = new Set();
